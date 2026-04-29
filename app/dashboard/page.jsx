@@ -80,14 +80,14 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="text-white pt-9">
+    <div className="text-white pt-3 md:pt-9 ">
       
       {/* Tabs */}
       <div className="flex gap-10 bg-[#1d243184] border-b border-[#144fe30e] px-6 items-end justify-center h-12 text-sm font-bold ">
 
         {tabs.map((tab) => (
           <button key={tab.key} onClick={() => setActiveTab(tab.key)} className={`pb-3 capitalize transition flex items-center gap-2 ${activeTab === tab.key? " text-white border-b-2 border-blue-500" : "text-white hover:text-gray-400"}`}>
-            <img src={tab.icon} alt={tab.label} className="w-5 h-5" />
+            <img src={tab.icon} alt={tab.label} className="w-5 h-5 hidden md:block" />
             {tab.label}
           </button>
         ))}
@@ -95,10 +95,10 @@ export default function Dashboard() {
       </div>
 
       {/* Content */}
-      <div className="p-5">
+      <div className="md:p-5">
         
         {activeTab === "history" && (
-          <div className="rounded-lg overflow-hidden mx-20 ">
+          <div className="rounded-lg overflow-hidden mx-5 md:mx-20 ">
 
             <div className="my-5 text-xl font-bold">
               <span>History</span>
@@ -108,7 +108,7 @@ export default function Dashboard() {
             </div>
             
             {/* Header */}
-            <div className='grid grid-cols-[2fr_3fr_1fr_1fr_1fr] gap-10 text-white bg-[#181E29] p-5 rounded-t-xl items-center'>
+            <div className='hidden md:grid grid-cols-[2fr_3fr_1fr_1fr_1fr] gap-10 text-white bg-[#181E29] p-5 rounded-t-xl items-center'>
 
               <div className="col1">Short Link</div>
               <div className="col2">Original Link</div>
@@ -125,7 +125,7 @@ export default function Dashboard() {
                 <p className="p-4 text-gray-400">No links yet</p>
               ) : (
                 links.map((link,index) => (
-                  <div key={link._id} className='grid grid-cols-[2fr_3fr_1fr_1fr_1fr] gap-10 text-[#C9CED6] bg-[#181e296f] p-5 my-1 items-center'>
+                  <div key={link._id} className='flex flex-col md:grid grid-cols-[2fr_3fr_1fr_1fr_1fr] md:gap-10 text-[#C9CED6] bg-[#181e296f] md:p-5 my-1 items-center'>
                     <div className="flex items-center justify-between overflow-hidden">
                       <a className="text-blue-400 truncate flex-1" href={link.shorturl} target="_blank">
                         {process.env.NEXT_PUBLIC_HOST}/{link.shorturl}
@@ -135,13 +135,13 @@ export default function Dashboard() {
                       </button>
                     </div>
 
-                    <p className="text-gray-400 truncate">
+                    <p className="text-gray-400 truncate w-80 text-center md:w-full md:text-start">
                       {link.url}
                     </p>
 
-                    <p>{link.clicks}</p>
+                    <p className="">{link.clicks}</p>
 
-                    <p className="text-green-400 ">Active</p>
+                    <p className="text-green-400 hidden md:block">Active</p>
 
                     <p>{new Date(link.createdAt).toLocaleDateString()}</p>
                   </div>
@@ -153,7 +153,7 @@ export default function Dashboard() {
 
 
         {activeTab === "statistics" && (
-  <div className="mx-20 mt-5 text-white">
+  <div className="mx-10 md:mx-20 mt-5 text-white">
 
     <h2 className="text-xl font-bold mb-5">Statistics</h2>
 
@@ -191,7 +191,7 @@ export default function Dashboard() {
 
 
         {activeTab === "clickstream" && (
-  <div className="mx-20 mt-5 text-white">
+  <div className="mx-10 md:mx-20 mt-5 text-white">
 
     <h2 className="text-xl font-bold mb-5">Clickstream</h2>
 
@@ -242,7 +242,7 @@ export default function Dashboard() {
 
 
         {activeTab === "settings" && (
-  <div className="mx-20 mt-5 text-white">
+  <div className="mx-10 md:mx-20 mt-5 text-white">
 
     <h2 className="text-xl font-bold mb-5">Settings</h2>
 

@@ -98,33 +98,33 @@ export default function Home() {
   return (
     <div>
 
-      <div className='intro text-center text-[#C9CED6] mt-15 mb-5 px-6'>
+      <div className='intro text-center text-[#C9CED6] md:mt-15 md:mb-5 md:px-6'>
 
-        <div className='text-5xl font-extrabold bg-linear-to-r from-blue-500 from-30% via-pink-400 via-40% to-purple-500 to-90% bg-clip-text text-transparent'>
+        <div className='text-xl md:text-5xl font-extrabold bg-linear-to-r from-blue-500 from-30% via-pink-400 via-40% to-purple-500 to-90% bg-clip-text text-transparent'>
           <h1>More Than Just Short Links.</h1>
         </div>
 
-        <div className='m-5 text-md'>
+        <div className='m-5 text-sm md:text-md'>
           <p>Minify gives you full control over your links with built-in analytics and a powerful dashboard.</p>
         </div>
         
-        <div className='flex justify-center items-center'>
-          <div className='border-4 bg-[#181E29] border-[#323E59] rounded-full flex items-center'>
+        <div className=' flex flex-col md:flex-row md:justify-center md:items-center mx-10 md:mx-0'>
+          <div className='border-4 bg-[#181E29] border-[#323E59] rounded-xl md:rounded-full md:flex md:items-center'>
 
-            <div className='flex gap-3 p-5'>
-              <img src="link.png" alt="link" />
+            <div className='flex flex-col md:flex-row gap-3 py-3 md:p-5'>
+              <img src="link.png" alt="link" className='hidden md:block' />
               <p onClick={()=>urlRef.current.focus()}>Enter the link here</p>
-              <input ref={urlRef} type="text" className='outline-none text-pink-300 font-extralight w-75'
+              <input ref={urlRef} type="text" className='outline-none text-pink-300 font-extralight md:w-75 px-10 md:px-0 text-center md:text-start'
               onChange={e =>{seturl(e.target.value)}} />
             </div>
 
-            <div className='flex gap-3 '>
+            <div className='hidden md:flex gap-3 '>
               <p onClick={()=>isUser && aliasRef.current.focus()}>Custom URL</p>
               <input ref={aliasRef} disabled={!isUser} type="text" placeholder={isUser ? "" : "Login required"} className={` outline-none w-30 text-gray-400 ${isUser?"cursor-auto":"cursor-not-allowed"}`}
               onChange={e =>{setshorturl(e.target.value)}} />
             </div>
 
-            <div className='mx-2'>
+            <div className='mx-2 mb-2 md:mb-0'>
               <button onClick={generate} className="px-10 py-4 rounded-full bg-[#144EE3] text-white font-semibold text-sm hover:opacity-90 hover:scale-102 transition cursor-pointer">
                 Shorten Now!
               </button>
@@ -134,9 +134,9 @@ export default function Home() {
 
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-2 m-5">
+        <div className="flex flex-col items-center justify-center gap-2 m-2 md:m-5">
 
-          <div className='flex gap-3 justify-center items-center mt-3'>
+          <div className='flex gap-3 justify-center items-center mt-0 md:mt-3'>
 
             <label htmlFor="check" className="flex bg-[#181E29] cursor-pointer relative w-12 h-6 rounded-full border border-[#323E59]">
               <input type="checkbox" id='check' className='sr-only peer' checked={autoPaste} onChange={() => setAutoPaste(prev => !prev)} />
@@ -147,7 +147,7 @@ export default function Home() {
 
           </div>
     
-        <div className='mt-3'>
+        <div className='mt-0 md:mt-3'>
           <p>You can create <span className='text-pink-500'>{max_length-links.length}</span> more links. Register Now to enjoy Unlimited usage</p>
         </div>
         
@@ -155,20 +155,20 @@ export default function Home() {
         
       </div>
 
-      <div className='mx-30 text-start '>
+      <div className=' mx-5 md:mx-30 text-start '>
 
-        <div className='grid grid-cols-[2fr_3fr_1fr_1fr_1fr] gap-10 text-white bg-[#181E29] p-5 rounded-t-xl items-center'>
+        <div className='md:grid md:grid-cols-[2fr_3fr_1fr_1fr_1fr] gap-10 text-white bg-[#181E29] p-2 md:p-5 rounded-t-xl md:items-center'>
           <div className="col1">Short Link</div>
-          <div className="col2">Original Link</div>
+          <div className="col2 hidden md:block">Original Link</div>
           {/* <div className="col3">QR Code</div> */}
-          <div className="col4">Clicks</div>
-          <div className="col5">Status</div>
-          <div className="col6">Date</div>
+          <div className="col4 hidden md:block">Clicks</div>
+          <div className="col5 hidden md:block">Status</div>
+          <div className="col6 hidden md:block">Date</div>
         </div>
 
         {links.map((link, index) => (
 
-          <div key={index} className='grid grid-cols-[2fr_3fr_1fr_1fr_1fr] gap-10 text-[#C9CED6] bg-[#181e296f] p-5 my-1 items-center'>
+          <div key={index} className='md:grid grid-cols-[2fr_3fr_1fr_1fr_1fr] gap-10 text-[#C9CED6] bg-[#181e296f] p-2 md:p-5 my-1 items-center'>
 
             <div className='flex items-center justify-between'>
 
@@ -182,13 +182,13 @@ export default function Home() {
 
             </div>
 
-            <div className="truncate">{link.original}</div>
+            <div className="truncate hidden md:block">{link.original}</div>
 
-            <div>{link.clicks}</div>
+            <div className='hidden md:block'>{link.clicks}</div>
 
-            <div className="text-green-400">Active</div>
+            <div className="text-green-400 hidden md:block">Active</div>
 
-            <div>{link.date}</div>
+            <div className='hidden md:block'>{link.date}</div>
 
           </div>
         ))}

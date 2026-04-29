@@ -50,8 +50,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center mt-15 text-white">
-      <div className="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-md">
+    <div className="flex items-center justify-center px-10 md:mt-15 text-white">
+      <div className="md:bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-md">
         <h2 className="text-3xl font-bold mb-6 text-center">Login</h2>
 
         {/* Email/Password Login */}

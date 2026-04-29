@@ -35,7 +35,7 @@ const Navbar = ({ generate }) => {
   return (
     <nav >
 
-      <div className=" p-8 flex justify-between items-center">
+      <div className="p-4 md:p-8 flex justify-between items-center">
 
         <Link href={session ? "/dashboard" : "/"}>
           <h1 className="text-3xl font-extrabold bg-linear-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent cursor-pointer">
@@ -45,7 +45,7 @@ const Navbar = ({ generate }) => {
 
         {/*  when logged in */}
         {session && (
-          <div className='flex justify-center items-center text-[#C9CED6]'>
+          <div className='hidden md:flex justify-center items-center text-[#C9CED6]'>
             <div className='border-4 bg-[#181E29] border-[#323E59] rounded-full flex items-center'>
 
               <div className='flex gap-3 p-5'>
@@ -114,7 +114,7 @@ const Navbar = ({ generate }) => {
                 </button>
               </Link>
 
-              <Link href="/register">
+              <Link href="/register" className="hidden md:block">
                 <button className="ml-4 px-10 py-4 rounded-full bg-[#144EE3] shadow-[4px_6px_12px_rgba(20,78,227,0.6)] text-white font-semibold text-sm hover:opacity-90 hover:scale-105 transition cursor-pointer">
                   Register Now
                 </button>
@@ -125,8 +125,32 @@ const Navbar = ({ generate }) => {
 
         </div>
       </div>
+      
+      {session && (
+          <div className='flex flex-col md:hidden justify-center items-center text-[#C9CED6]'>
+            <div className='border-4 bg-[#181E29] border-[#323E59] rounded-xl flex flex-col items-center px-10'>
 
-      {session ? <div className='flex gap-3 justify-center items-center'>
+              <div className='flex gap-3 p-1'>
+                <input type="text" className='outline-none text-pink-300 font-extralight w-40 text-center'
+                onChange={e =>{seturl(e.target.value)}} placeholder="Enter the link here"/>
+              </div>
+
+              <div className='flex gap-3 '>
+                <input type="text"  className={` outline-none w-30 text-red-500 text-center`}
+                onChange={e =>{setshorturl(e.target.value)}} placeholder="Custom URL"/>
+              </div>
+
+              <div className='m-2'>
+                <button onClick={handleShorten} className="px-10 py-4 rounded-full bg-[#144EE3] text-white font-semibold text-sm hover:opacity-90 hover:scale-102 transition cursor-pointer">
+                  Shorten Now!
+                </button>
+              </div>
+
+            </div>
+          </div>    
+        )}
+
+      {session ? <div className='hidden md:flex gap-3 justify-center items-center'>
 
             <label htmlFor="check" className="flex bg-[#181E29] cursor-pointer relative w-12 h-6 rounded-full border border-[#323E59]">
               <input type="checkbox" id='check' className='sr-only peer' checked={autoPaste} onChange={() => setAutoPaste(prev => !prev)} />

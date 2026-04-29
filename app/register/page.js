@@ -33,8 +33,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex items-center justify-center mt-20 text-white">
-      <div className="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-md">
+    <div className="flex items-center justify-center md:mt-20 text-white px-10 md:px-0">
+      <div className="md:bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-md">
         <h2 className="text-3xl font-bold mb-6 text-center">Register</h2>
 
         <form onSubmit={handleRegister} className="flex flex-col gap-5">
